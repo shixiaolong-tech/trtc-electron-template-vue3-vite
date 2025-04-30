@@ -1,0 +1,41 @@
+/**
+ * @see https://www.electron.build/configuration/configuration
+ */
+{
+  productName: 'trtc-electron-template-vue3-vite',
+  appId: 'com.tencentcloud.trtc.trtc-electron-template-vue3-vite',
+  asar: true,
+  asarUnpack: '**\\*.{node,dll}',
+  directories: {
+    output: 'release/${version}',
+  },
+  files: ['dist/**/*', '*.js', '!node_modules/trtc-electron-sdk/build/mac-framework'],
+  mac: {
+    artifactName: '${productName}_${version}.${ext}',
+    extraFiles: [
+      {
+        from: 'node_modules/trtc-electron-sdk/build/mac-framework/${arch}/',
+        to: './Frameworks',
+      },
+    ],
+    target: ['dmg'],
+    entitlements: 'entitlements.mac.plist',
+    entitlementsInherit: 'entitlements.mac.plist',
+    extendInfo: {
+      NSCameraUsageDescription: 'Need camera permission',
+      NSMicrophoneUsageDescription: 'Need microphone permission',
+    },
+  },
+  win: {
+    artifactName: '${productName}_${version}.${ext}',
+    target: ['nsis', 'zip'],
+  },
+  nsis: {
+    oneClick: false,
+    perMachine: true,
+    allowToChangeInstallationDirectory: true,
+    deleteAppDataOnUninstall: true,
+    createDesktopShortcut: true,
+    runAfterFinish: true,
+  },
+}
