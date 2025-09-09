@@ -25,6 +25,11 @@ html, body, #app {
   text-align: center;
 }
 
+#app {
+  display: flex;
+  flex-direction: column;
+}
+
 nav {
   width: 100%;
   height: 2rem;

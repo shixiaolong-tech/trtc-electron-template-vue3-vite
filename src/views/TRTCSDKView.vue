@@ -1,13 +1,13 @@
 <template>
   <main>
-    <h1>TRTC SDK version:{{ sdkVersion }}</h1>
     <div style="height: 240px" ref="cameraPreviewRef"></div>
+    <div>TRTC SDK version:{{ sdkVersion }}</div>
   </main>
 </template>
 
 <script setup lang="ts">
 import type { Ref } from 'vue';
-import { ref, onMounted, onUnmounted, onBeforeUnmount } from 'vue';
+import { ref, onMounted, onBeforeUnmount } from 'vue';
 import TRTCCloud, { TRTCParams, TRTCAppScene } from 'trtc-electron-sdk';
 import { getBasicInfo } from '../debug/basic-info-config.js';
 

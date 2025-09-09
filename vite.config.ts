@@ -25,6 +25,7 @@ export default defineConfig({
     port: 8080,
   },
   build: {
+    outDir: 'dist/renderer',
     sourcemap: true,
     emptyOutDir: true,
   },

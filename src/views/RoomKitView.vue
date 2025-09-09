@@ -6,7 +6,7 @@
 
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount } from 'vue';
-import { conference , ConferenceMainView } from '@tencentcloud/roomkit-electron-vue3'; // Failed, getActivePinia() failed
+import { conference , ConferenceMainView } from '@tencentcloud/roomkit-electron-vue3';
 import { getBasicInfo } from '../debug/basic-info-config.js';
 
 const roomId = Math.floor(Math.random() * 10000000);

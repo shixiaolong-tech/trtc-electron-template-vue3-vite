@@ -9,7 +9,11 @@
   directories: {
     output: 'release/${version}',
   },
-  files: ['dist/**/*', '*.js', '!node_modules/trtc-electron-sdk/build/mac-framework'],
+  files: [
+    'dist/**/*',
+  ],
+  nodeGypRebuild: false,
+  npmRebuild: false,
   mac: {
     artifactName: '${productName}_${version}.${ext}',
     extraFiles: [
@@ -28,7 +32,7 @@
   },
   win: {
     artifactName: '${productName}_${version}.${ext}',
-    target: ['nsis', 'zip'],
+    target: ['nsis'],
   },
   nsis: {
     oneClick: false,
