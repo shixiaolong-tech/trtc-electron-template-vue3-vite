@@ -1,8 +1,10 @@
 {
   "name": "trtc-electron-template-vue3-vite",
-  "version": "0.0.0",
+  "version": "0.0.1",
+  "description": "A template project for TRTC Electron SDK with Vue3 and Vite",
   "main": "dist/main/index.js",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "type-check": "vue-tsc --build",
     "lint": "eslint . --fix",
@@ -60,9 +62,13 @@
     "vite-plugin-vue-devtools": "^7.7.2",
     "vue-tsc": "^2.2.8"
   },
+  
   "overrides": {
     "trtc-electron-sdk": "$trtc-electron-sdk",
     "vue3": "$vue3",
     "pinia": "$pinia"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   }
 }
