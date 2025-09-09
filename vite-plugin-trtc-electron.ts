@@ -212,6 +212,7 @@ export default function resolveTRTC(): Plugin[] {
         if (id === 'trtc-electron-sdk') {
           return resolvedVirtualModuleId;
         }
+        return undefined;
       }
     },
     {
@@ -220,6 +221,7 @@ export default function resolveTRTC(): Plugin[] {
         if (id === resolvedVirtualModuleId) {
           return trtcLoaded;
         }
+        return undefined;
       }
     }
   ]

@@ -10,7 +10,7 @@ console.log('process.env.NODE_ENV:', isProduction, process.env.NODE_ENV);
 
 export default [
   {
-    input: 'main/index.js',
+    input: 'src/main/index.js',
     output: {
       file: `dist/main/index.js`,
       format: 'cjs',
@@ -35,7 +35,7 @@ export default [
     }
   },
   {
-    input: 'preload/index.js',
+    input: 'src/preload/index.js',
     output: {
       file: `dist/preload/index.js`,
       format: 'cjs',

@@ -37,6 +37,7 @@ export default function vitePluginTRTCElectron(): Plugin[] {
         if (id === 'electron') {
           return resolvedVirtualModuleId;
         }
+        return undefined;
       }
     },
     {
@@ -45,6 +46,7 @@ export default function vitePluginTRTCElectron(): Plugin[] {
         if (id === resolvedVirtualModuleId) {
           return electronLoaded;
         }
+        return undefined;
       },
     }
   ];
