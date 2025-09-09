@@ -4,6 +4,7 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import vitePluginTRTCElectron from './vite-plugin-trtc-electron'
+import vitePluginElectronRenderer from './vite-plugin-electron-renderer'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -12,7 +13,8 @@ export default defineConfig({
   plugins: [
     vue(),
     vueDevTools(),
-    vitePluginTRTCElectron()
+    vitePluginTRTCElectron(),
+    vitePluginElectronRenderer(),
   ],
   resolve: {
     alias: {
@@ -24,5 +26,9 @@ export default defineConfig({
   },
   build: {
     sourcemap: true,
-  }
-})
+    emptyOutDir: true,
+  },
+  optimizeDeps: {
+    exclude: ['trtc-electron-sdk', 'electron'],
+  },
+});
