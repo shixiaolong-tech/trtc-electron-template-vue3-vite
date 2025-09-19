@@ -50,7 +50,7 @@ export const userInfo = {
 
 export function getBasicInfo() {
   if (SDKAppID === Number(0) || SDKSecretKey === String('')) {
-    alert("Please configure your \"SDKAppID\" and \"SDKSecretKey\" in src/debug/basic-info-config.js");
+    alert("Please configure your \"SDKAppID\" and \"SDKSecretKey\" in src/renderer/debug/basic-info-config.js");
     return;
   }
   const generator = new LibGenerateTestUserSig(SDKAppID, SDKSecretKey, EXPIRETIME);
