@@ -31,7 +31,7 @@ export default [
     ].filter(Boolean),
     watch: {
       clearScreen: false,
-      include: 'main/**/*'
+      include: 'src/main/**/*'
     }
   },
   {
@@ -74,7 +74,7 @@ export default [
     ].filter(Boolean),
     watch: {
       clearScreen: false,
-      include: 'preload/**/*'
+      include: 'src/preload/**/*'
     }
   }
 ];
