@@ -1,8 +1,11 @@
 import { nodeResolve } from '@rollup/plugin-node-resolve';;
 import commonjs from '@rollup/plugin-commonjs';
 import nodeExternals from 'rollup-plugin-node-externals';
+import builtins from 'rollup-plugin-node-builtins';
+import globals from 'rollup-plugin-node-globals';
 import terser from '@rollup/plugin-terser';
 import replace from '@rollup/plugin-replace';
+import json from '@rollup/plugin-json';
 
 const isProduction = process.env.NODE_ENV === 'production';
 
@@ -40,37 +43,19 @@ export default [
       file: `dist/preload/index.js`,
       format: 'cjs',
       sourcemap: true, // !isProduction
-      intro: 'const global = window;', // Polyfill global for libraries expecting it
     },
-    external: ['electron'],
+    external: [/\.node$/, 'electron'],
     plugins: [
-      replace({
-        preventAssignment: true,
-        'process.env.NODE_ENV': JSON.stringify(isProduction ? 'production' : 'development'),
-      }),
-      // 1. Exclude only Electron (we need to bundle third-party libraries)
-      nodeExternals({
-        allowlist: [
-          // Bundle all third-party libraries (remove from allowlist to exclude)
-          // Add specific Node.js builtins here if your libraries need them
-        ],
-        devDeps: !isProduction, // Include dev deps in development
-      }),
-      // 2. Resolve browser-specific modules (prioritize browser versions)
       nodeResolve({
-        browser: true, // Treat as browser environment
-        preferBuiltins: false, // Don't prioritize Node.js builtins over browser APIs
-        extensions: ['.js', '.json'],
+        browser: false,
+        preferBuiltins: true,
+        extensions: ['.js', '.json', '.node'],
       }),
-      // 3. Convert CommonJS third-party libraries to ESM
-      commonjs({
-        include: /node_modules/, // Process all npm libraries
-      }),
-      // 4. Minify in production (optional but recommended)
-      isProduction &&
-        terser({
-          compress: { drop_console: false },
-        }),
+      commonjs(),
+      builtins(),
+      globals(),
+      json(),
+      isProduction && terser(),
     ].filter(Boolean),
     watch: {
       clearScreen: false,

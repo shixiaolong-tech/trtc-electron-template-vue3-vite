@@ -7,28 +7,28 @@
 
 <script setup lang="ts">
 import type { Ref } from 'vue';
-import { ref, onMounted, onBeforeUnmount, onUnmounted } from 'vue';
-import TUIRoomEngine, { TUIRoomType, TUIVideoStreamType } from '@tencentcloud/tuiroom-engine-electron';
+import { ref, onMounted, onBeforeUnmount } from 'vue';
 import { getBasicInfo } from '../debug/basic-info-config.js';
-import { onBeforeRouteLeave } from 'vue-router';
 
 const roomId = Math.floor(Math.random() * 10000000);
 const logPrefix = '[RoomEngineView]';
 const cameraPreviewRef: Ref<HTMLDivElement | null> = ref(null);
 
 const basicInfo = getBasicInfo();
-let roomEngine: TUIRoomEngine | null = null;
+let isReady = false;
 
 console.log(`${logPrefix} login`);
-TUIRoomEngine.login({
+console.log('TUIRoomEngine:', window.TUIRoomEngine);
+window.TUIRoomEngine.login({
   sdkAppId: basicInfo?.sdkAppId,
   userId: basicInfo.userId,
   userSig: basicInfo.userSig
 });
 
-TUIRoomEngine.once('ready', async () => {
+window.TUIRoomEngine.once('ready', async () => {
   console.log(`${logPrefix} TUIRoomEngine ready`);
-  roomEngine = TUIRoomEngine.getInstance();
+  isReady = true;
+  console.log(`${logPrefix} TUIRoomEngine ready:`, window.TUIRoomEngine);
 });
 
 let timer: NodeJS.Timeout | null = null;
@@ -37,22 +37,22 @@ async function createRoom() {
     clearTimeout(timer);
     timer = null;
   }
-  if (roomEngine) {
+  if (isReady) {
     try {
       console.log(`${logPrefix} createRoom, open camera and microphone`);
-      roomEngine.openLocalCamera();
-      roomEngine.openLocalMicrophone();
-      roomEngine.setLocalVideoView({
+      window.TUIRoomEngine.openLocalCamera();
+      window.TUIRoomEngine.openLocalMicrophone();
+      window.TUIRoomEngine.setLocalVideoView({
         view: 'roomEngineCamerePreview',
-        streamType: TUIVideoStreamType.kCameraStream,
+        streamType: window.TUIRoomEngine.TUIVideoStreamType.kCameraStream,
       });
 
       console.log(`${logPrefix} createRoom, create room`);
-      await roomEngine.createRoom({
+      await window.TUIRoomEngine.createRoom({
         roomId: roomId.toString(),
         roomName: 'TestRoom',
         isSeatEnabled: false,
-        roomType: TUIRoomType.kConference,
+        roomType: window.TUIRoomEngine.TUIRoomType.kConference,
       });
     } catch (error) {
       console.error(`${logPrefix} createRoom, error:`, error);
@@ -65,17 +65,17 @@ async function createRoom() {
 
 async function destroyRoom() {
   try {
-    if (roomEngine) {
+    if (isReady) {
 
       console.log(`${logPrefix} destroyRoom, close camera and microphone`);
-      roomEngine?.closeLocalCamera();
-      roomEngine?.closeLocalMicrophone();
+      window.TUIRoomEngine.closeLocalCamera();
+      window.TUIRoomEngine.closeLocalMicrophone();
 
       console.log(`${logPrefix} destroyRoom, destroy room`);
-      await roomEngine?.destroyRoom();
+      await window.TUIRoomEngine.destroyRoom();
 
       // await roomEngine?.destroy();
-      await TUIRoomEngine.logout();
+      await window.TUIRoomEngine.logout();
     }
   } catch (error) {
     console.error(`${logPrefix} destroyRoom, error:`, error);

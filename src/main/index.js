@@ -39,7 +39,7 @@ const createWindow = async () => {
     webPreferences: {
       preload: path.join(__dirname, '../preload/index.js'),
       nodeIntegration: true,
-      contextIsolation: false,
+      contextIsolation: true,
     }
   });
 

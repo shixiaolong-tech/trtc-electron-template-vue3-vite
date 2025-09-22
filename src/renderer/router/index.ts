@@ -6,23 +6,23 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      redirect: '/trtc-sdk',
+      redirect: '/room-engine',
     },
-    {
-      path: '/trtc-sdk',
-      name: 'trtc-sdk',
-      component: () => import('../views/TRTCSDKView.vue'),
-    },
+    // {
+    //   path: '/trtc-sdk',
+    //   name: 'trtc-sdk',
+    //   component: () => import('../views/TRTCSDKView.vue'),
+    // },
     {
       path: '/room-engine',
       name: 'room-engine',
       component: () => import('../views/RoomEngineView.vue'),
     },
-    {
-      path: '/room-kit',
-      name: 'room-kit',
-      component: () => import('../views/RoomKitView.vue'),
-    },
+    // {
+    //   path: '/room-kit',
+    //   name: 'room-kit',
+    //   component: () => import('../views/RoomKitView.vue'),
+    // },
   ],
 })
 

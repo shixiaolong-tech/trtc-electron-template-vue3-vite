@@ -5,9 +5,7 @@ import { RouterLink } from 'vue-router';
 
 <template>
   <nav>
-    <RouterLink to="/trtc-sdk">TRTC SDK</RouterLink>
     <RouterLink to="/room-engine">Room Engine</RouterLink>
-    <RouterLink to="/room-kit">Room Kit</RouterLink>
   </nav>
   <RouterView />
 </template>
